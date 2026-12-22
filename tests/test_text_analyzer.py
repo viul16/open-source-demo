@@ -103,15 +103,6 @@ class TestAnalyzeText(unittest.TestCase):
             ):
                 analyze_file(temp_dir)
 
-    def test_analyze_file_permission_error(self):
-        with unittest.mock.patch(
-            "builtins.open",
-            side_effect=PermissionError("Access denied")
-        ):
-            with self.assertRaisesRegex(
-                PermissionError, "Permission denied"
-            ):
-                analyze_file("restricted.txt")
 
     def test_analyze_file_permission_error(self):
         with mock.patch(

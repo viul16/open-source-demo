@@ -21,7 +21,7 @@ PyUtility aims to bring these everyday operations together in one consistent com
 ## Planned Features
 | Feature | Description | Status |
 |---|---|---|
-| Text Analyzer | Analyze words, characters, sentences, and lines | Planned |
+| Text Analyzer | Analyze words, characters, sentences, and lines | Implemented |
 | JSON Validator | Validate and format JSON files | Planned |
 | CSV Analyzer | Inspect CSV structure and basic statistics | Planned |
 | File Organizer | Organize files safely by extension | Planned |
