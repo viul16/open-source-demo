@@ -3,7 +3,7 @@ import tempfile
 from unittest import mock
 from pathlib import Path
 
-from src.pyutility.text_analyzer import analyze_text, analyze_file
+from pyutility.text.text_analyzer import analyze_text, analyze_file
 
 
 class TestAnalyzeText(unittest.TestCase):

@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from src.pyutility.json_validator import (
+from pyutility.data.json_validator import (
     compare_json,
     format_json_file,
     json_to_python,
