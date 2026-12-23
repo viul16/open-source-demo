@@ -1,0 +1,10 @@
+{
+    "name": "Vipul",
+    "age": 20,
+    "skills": ["Python", "Git", "JSON"],
+    "student": true,
+    "address": {
+        "city": "Nagpur",
+        "country": "India"
+    }
+}
