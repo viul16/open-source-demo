@@ -12,7 +12,7 @@ It is designed with a modular architecture, simple interfaces, and automated tes
 
 | Utility | Description | Status |
 |---|---|---|
-| Text Analyzer | Analyze words, characters, lines, and sentences | Implemented |
+| Text Analyzer | Analyze words, characters, lines, and sentences in text or files, with chunk-based file processing | Implemented |
 | Word Frequency Counter | Count word occurrences in text | Implemented |
 | Text Difference Checker | Compare two pieces of text | Implemented |
 | Duplicate Line Remover | Remove repeated lines from text | Implemented |
@@ -74,12 +74,18 @@ Import the utilities directly from the package.
 ### Text Analyzer
 
 ```python
-from pyutility.text import analyze_text
+from pyutility.text import analyze_text, analyze_file
 
-result = analyze_text("Python is easy to learn.")
+# Analyze text directly.
+text_result = analyze_text("Python is easy to learn.")
+print(text_result)
 
-print(result)
+# Analyze a UTF-8 file without loading the entire file into memory.
+file_result = analyze_file("examples/sample.txt")
+print(file_result)
 ```
+
+**Note:** Sentence counting uses punctuation-based heuristics and recognizes common abbreviations and decimal numbers. It is not full natural language processing (NLP).
 
 ### Word Frequency Counter
 
