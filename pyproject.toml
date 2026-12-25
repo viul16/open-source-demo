@@ -8,11 +8,16 @@ version = "0.1.0"
 description = "A collection of practical Python utilities that make everyday developer tasks easier."
 readme = "README.md"
 requires-python = ">=3.12"
-license = {text = "MIT"}
+license = "MIT"
 authors = [
     {name = "PyUtility Contributors"}
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/viul16/open-source-demo"
+Repository = "https://github.com/viul16/open-source-demo"
+Issues = "https://github.com/viul16/open-source-demo/issues"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

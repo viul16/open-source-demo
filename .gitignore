@@ -21,3 +21,7 @@ htmlcov/
 .DS_Store
 .vscode/
 .idea/
+
+# Python development tool caches
+.mypy_cache/
+.ruff_cache/

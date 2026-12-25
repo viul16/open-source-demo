@@ -2,79 +2,229 @@
 
 **A collection of practical Python utilities that make everyday developer tasks easier.**
 
-PyUtility is an open-source Python command-line toolkit designed to simplify common developer tasks through a collection of useful, modular, and easy-to-use utilities.
+PyUtility is an open-source Python library that brings together useful, reusable utilities for common text-processing, data-validation, and developer tasks.
 
-## Why PyUtility?
+It is designed with a modular architecture, simple interfaces, and automated tests.
 
-Developers regularly perform small tasks such as analyzing text, validating JSON, inspecting CSV files, and organizing files.
+## Features
 
-PyUtility aims to bring these everyday operations together in one consistent command-line toolkit.
+### Text & Document Utilities
 
-## Who Is It For?
-
-- Python developers
-- Computer science students
-- Beginners learning Python
-- Developers who want lightweight command-line utilities
-- Data analysts working with common file formats
-
-## Planned Features
-| Feature | Description | Status |
+| Utility | Description | Status |
 |---|---|---|
-| Text Analyzer | Analyze words, characters, sentences, and lines | Implemented |
-| JSON Validator | Validate and format JSON files | Planned |
-| CSV Analyzer | Inspect CSV structure and basic statistics | Planned |
-| File Organizer | Organize files safely by extension | Planned |
+| Text Analyzer | Analyze words, characters, lines, and sentences | Implemented |
+| Word Frequency Counter | Count word occurrences in text | Implemented |
+| Text Difference Checker | Compare two pieces of text | Implemented |
+| Duplicate Line Remover | Remove repeated lines from text | Implemented |
+| Markdown Analyzer | Analyze Markdown content | Implemented |
+| Text Case Converter | Convert text between different cases | Planned |
 
-## Technology Stack
+### Data Utilities
 
-- Python 3.12+
-- Python Standard Library
-- argparse for command-line interaction
-- unittest for automated testing
-- Git and GitHub for version control
+| Utility | Description | Status |
+|---|---|---|
+| JSON Validator | Validate, format, and minify JSON | Implemented |
+| JSON Error Details | Retrieve JSON parsing error details | Implemented |
+| JSON to Python | Convert JSON into Python data | Implemented |
+| Python to JSON | Convert Python data into JSON | Implemented |
+| JSON File Operations | Validate, format, and minify JSON files | Implemented |
+| JSON Comparison | Compare two JSON documents | Implemented |
+| CSV Analyzer | Analyze CSV files | Planned |
+| XML Validator | Validate XML documents | Planned |
+| YAML Validator | Validate YAML documents | Planned |
+
+More utilities will be added as the project develops.
+
+## Requirements
+
+- Python 3.12 or newer
+- pip
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/viul16/open-source-demo.git
+cd open-source-demo
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install PyUtility in editable mode:
+
+```bash
+python -m pip install -e .
+```
+
+## Usage
+
+Import the utilities directly from the package.
+
+### Text Analyzer
+
+```python
+from pyutility.text import analyze_text
+
+result = analyze_text("Python is easy to learn.")
+
+print(result)
+```
+
+### Word Frequency Counter
+
+```python
+from pyutility.text import count_word_frequency
+
+result = count_word_frequency("Python is easy. Python is powerful.")
+
+print(result)
+```
+
+### Text Difference Checker
+
+```python
+from pyutility.text import compare_text
+
+result = compare_text(
+    "Hello Python",
+    "Hello World"
+)
+
+print(result)
+```
+
+### Duplicate Line Remover
+
+```python
+from pyutility.text import remove_duplicate_lines
+
+result = remove_duplicate_lines(
+    "Python\nJava\nPython\nC++"
+)
+
+print(result)
+```
+
+### Markdown Analyzer
+
+```python
+from pyutility.text import analyze_markdown
+
+result = analyze_markdown(
+    "# PyUtility\n\nA useful Python project."
+)
+
+print(result)
+```
+
+### JSON Validator
+
+```python
+from pyutility.data import validate_json, format_json
+
+json_text = '{"name": "PyUtility", "version": "0.1.0"}'
+
+print(validate_json(json_text))
+
+formatted = format_json(json_text)
+print(formatted)
+```
 
 ## Project Structure
 
 ```text
-pyutility/
+open-source-demo/
+├── examples/
+│   ├── sample.json
+│   └── sample.txt
 ├── src/
 │   └── pyutility/
+│       ├── __init__.py
+│       ├── text/
+│       │   ├── __init__.py
+│       │   ├── text_analyzer.py
+│       │   ├── word_frequency.py
+│       │   ├── text_diff.py
+│       │   ├── duplicate_line_remover.py
+│       │   └── markdown_analyzer.py
+│       └── data/
+│           ├── __init__.py
+│           └── json_validator.py
 ├── tests/
-├── .github/
-│   └── workflows/
-├── README.md
-└── pyproject.toml
+│   ├── __init__.py
+│   ├── test_duplicate_line_remover.py
+│   ├── test_text_diff.py
+│   ├── test_text_analyzer.py
+│   ├── test_markdown_analyzer.py
+│   ├── test_json_validator.py
+│   └── test_word_frequency.py
+├── demo.py
+├── pyproject.toml
+└── README.md
 ```
 
-## Installation
+## Running the Demo
 
-Installation instructions will be added once the initial package is ready.
+From the project directory:
 
-## Usage
+```bash
+python demo.py
+```
 
-Usage examples will be added as individual utilities are implemented.
+The demo showcases the implemented utilities.
 
-## Development Philosophy
+## Running Tests
 
-PyUtility focuses on:
+Run the complete test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Development
+
+PyUtility follows these development principles:
 
 - Simple and readable code
-- Modular architecture
-- Reliable automated tests
+- Modular package architecture
+- Reusable functions
+- Automated testing
 - Clear documentation
-- Safe file operations
-- Extensibility for future features
+- Reliable and maintainable implementations
 
 ## Future Plans
 
-Future versions may introduce additional utilities, a plugin system, reporting capabilities, and optional AI-powered features.
+Planned improvements include:
+
+- Additional text and document utilities
+- CSV, XML, and YAML tools
+- File and folder management utilities
+- Developer productivity tools
+- Encoding and conversion utilities
+- Improved documentation and examples
 
 ## Contributing
 
 Contributions, suggestions, bug reports, and improvements are welcome.
 
-Please open an issue to discuss significant changes before submitting a pull request.
+1. Fork the repository.
+2. Create a new branch for your changes.
+3. Make your changes and add tests.
+4. Run the test suite.
+5. Submit a pull request.
+
+For significant changes, open an issue first to discuss your proposal.
 
 ## License
 
