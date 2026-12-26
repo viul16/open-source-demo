@@ -13,7 +13,7 @@ It is designed with a modular architecture, simple interfaces, and automated tes
 | Utility | Description | Status |
 |---|---|---|
 | Text Analyzer | Analyze words, characters, lines, and sentences in text or files, with chunk-based file processing | Implemented |
-| Word Frequency Counter | Count word occurrences in text | Implemented |
+| Word Frequency Counter | Count word occurrences with Unicode-aware tokenization, case folding, and support for contractions and hyphenated words | Implemented |
 | Text Difference Checker | Compare two pieces of text | Implemented |
 | Duplicate Line Remover | Remove repeated lines from text | Implemented |
 | Markdown Analyzer | Analyze Markdown content | Implemented |
@@ -89,12 +89,58 @@ print(file_result)
 
 ### Word Frequency Counter
 
+Count the frequency of words in text using Unicode-aware tokenization and case-insensitive matching.
+
+**Features:**
+- Counts repeated words and numeric tokens.
+- Handles accented characters and Unicode combining marks.
+- Supports contractions and hyphenated words.
+- Preserves underscores in identifiers.
+- Uses Unicode normalization and case folding.
+- Raises `TypeError` for non-string inputs.
+- Requires no additional dependencies.
+
+**Basic Usage:**
+
 ```python
 from pyutility.text import count_word_frequency
 
-result = count_word_frequency("Python is easy. Python is powerful.")
+text = "Python is easy. Python is powerful."
+
+result = count_word_frequency(text)
 
 print(result)
+```
+
+Output:
+
+```python
+{
+    "python": 2,
+    "is": 2,
+    "easy": 1,
+    "powerful": 1
+}
+```
+
+**Unicode Example:**
+
+```python
+result = count_word_frequency("café CAFÉ नमस्ते नमस्ते")
+
+print(result)
+```
+
+Output:
+
+```python
+{
+    "café": 2,
+    "नमस्ते": 2
+}
+```
+
+**Limitations:** The tokenizer recognizes Unicode characters but does not perform language-specific word segmentation for languages such as Japanese, Chinese, and Thai. These languages require dedicated tokenization approaches.
 ```
 
 ### Text Difference Checker

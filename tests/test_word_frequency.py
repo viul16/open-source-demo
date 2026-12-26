@@ -47,6 +47,103 @@ class TestCountWordFrequency(unittest.TestCase):
             "456": 1
         })
 
+    def test_contractions(self):
+        self.assertEqual(
+            count_word_frequency("don't don't it's"),
+            {"don't": 2, "it's": 1}
+        )
+
+    def test_hyphenated_words(self):
+        self.assertEqual(
+            count_word_frequency("real-world real-time"),
+            {"real-world": 1, "real-time": 1}
+        )
+
+    def test_underscores(self):
+        self.assertEqual(
+            count_word_frequency("word_count word_count"),
+            {"word_count": 2}
+        )
+
+    def test_unicode_words(self):
+        self.assertEqual(
+            count_word_frequency("café naïve café"),
+            {"café": 2, "naïve": 1}
+        )
+
+    def test_hindi_words(self):
+        self.assertEqual(
+            count_word_frequency("नमस्ते नमस्ते"),
+            {"नमस्ते": 2}
+        )
+
+    def test_alphanumeric_words(self):
+        self.assertEqual(
+            count_word_frequency("Python3 Python3"),
+            {"python3": 2}
+        )
+
+    def test_none_input(self):
+        with self.assertRaises(TypeError):
+            count_word_frequency(None)
+
+    def test_integer_input(self):
+        with self.assertRaises(TypeError):
+            count_word_frequency(123)
+
+    def test_curly_apostrophe(self):
+        self.assertEqual(
+            count_word_frequency("don’t don’t"),
+            {"don’t": 2}
+        )
+
+    def test_arabic_combining_marks(self):
+        self.assertEqual(
+            count_word_frequency("مُحَمَّد مُحَمَّد"),
+            {"مُحَمَّد": 2}
+        )
+
+    def test_unicode_hyphen(self):
+        self.assertEqual(
+            count_word_frequency("real‑world real‑world"),
+            {"real‑world": 2}
+        )
+
+    def test_unicode_normalization(self):
+        self.assertEqual(
+            count_word_frequency("café cafe\u0301"),
+            {"café": 2}
+        )
+
+    def test_unicode_casefolding(self):
+        self.assertEqual(
+            count_word_frequency("Straße STRASSE"),
+            {"strasse": 2}
+        )
+
+    def test_leading_connector(self):
+        self.assertEqual(
+            count_word_frequency("'hello -world"),
+            {"hello": 1, "world": 1}
+        )
+
+    def test_trailing_connector(self):
+        self.assertEqual(
+            count_word_frequency("hello- world'"),
+            {"hello": 1, "world": 1}
+        )
+
+    def test_repeated_connectors(self):
+        self.assertEqual(
+            count_word_frequency("hello--world"),
+            {"hello": 1, "world": 1}
+        )
+
+    def test_multiple_internal_connectors(self):
+        self.assertEqual(
+            count_word_frequency("don't-stop"),
+            {"don't-stop": 1}
+        )
 
 if __name__ == "__main__":
     unittest.main()
