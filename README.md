@@ -188,6 +188,7 @@ print(formatted)
 ```text
 open-source-demo/
 ├── examples/
+│   ├── demo.py
 │   ├── sample.json
 │   └── sample.txt
 ├── src/
@@ -211,7 +212,6 @@ open-source-demo/
 │   ├── test_markdown_analyzer.py
 │   ├── test_json_validator.py
 │   └── test_word_frequency.py
-├── demo.py
 ├── pyproject.toml
 └── README.md
 ```
@@ -221,7 +221,7 @@ open-source-demo/
 From the project directory:
 
 ```bash
-python demo.py
+python examples/demo.py
 ```
 
 The demo showcases the implemented utilities.
