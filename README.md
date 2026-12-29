@@ -14,26 +14,16 @@ It is designed with a modular architecture, simple interfaces, and automated tes
 |---|---|---|
 | Text Analyzer | Analyze words, characters, lines, and sentences in text or files, with chunk-based file processing | Implemented |
 | Word Frequency Counter | Count word occurrences with Unicode-aware tokenization, case folding, and support for contractions and hyphenated words | Implemented |
-| Text Difference Checker | Compare two pieces of text | Implemented |
-| Duplicate Line Remover | Remove repeated lines from text | Implemented |
-| Markdown Analyzer | Analyze Markdown content | Implemented |
-| Text Case Converter | Convert text between different cases | Planned |
+| Text Difference Checker | Identify added, removed, and unchanged lines between two texts | Implemented |
+| Duplicate Line Remover | Remove duplicate lines while preserving their original order | Implemented |
+| Markdown Analyzer | Extract headings, links, images, code blocks, and word count | Implemented |
 
 ### Data Utilities
 
 | Utility | Description | Status |
 |---|---|---|
-| JSON Validator | Validate, format, and minify JSON | Implemented |
-| JSON Error Details | Retrieve JSON parsing error details | Implemented |
-| JSON to Python | Convert JSON into Python data | Implemented |
-| Python to JSON | Convert Python data into JSON | Implemented |
-| JSON File Operations | Validate, format, and minify JSON files | Implemented |
-| JSON Comparison | Compare two JSON documents | Implemented |
-| CSV Analyzer | Analyze CSV files | Planned |
-| XML Validator | Validate XML documents | Planned |
-| YAML Validator | Validate YAML documents | Planned |
+| JSON Validator | Validate, format, minify, handle JSON files, convert JSON and Python data, and compare JSON documents | Implemented |
 
-More utilities will be added as the project develops.
 
 ## Requirements
 
@@ -254,17 +244,6 @@ PyUtility follows these development principles:
 - Automated testing
 - Clear documentation
 - Reliable and maintainable implementations
-
-## Future Plans
-
-Planned improvements include:
-
-- Additional text and document utilities
-- CSV, XML, and YAML tools
-- File and folder management utilities
-- Developer productivity tools
-- Encoding and conversion utilities
-- Improved documentation and examples
 
 ## Contributing
 

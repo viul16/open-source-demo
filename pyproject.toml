@@ -18,7 +18,6 @@ dependencies = []
 Homepage = "https://github.com/viul16/open-source-demo"
 Repository = "https://github.com/viul16/open-source-demo"
 Issues = "https://github.com/viul16/open-source-demo/issues"
-
 [tool.setuptools]
 package-dir = {"" = "src"}
 

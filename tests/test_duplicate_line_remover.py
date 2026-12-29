@@ -50,6 +50,19 @@ class TestRemoveDuplicateLines(unittest.TestCase):
         with self.assertRaises(TypeError):
             remove_duplicate_lines(123)
 
+    def test_whitespace_differences(self):
+        text = "Python\n Python\nPython"
+
+        result = remove_duplicate_lines(text)
+
+        self.assertEqual(result, "Python\n Python")
+
+    def test_different_line_endings(self):
+        text = "Python\r\nJava\r\nPython"
+
+        result = remove_duplicate_lines(text)
+
+        self.assertEqual(result, "Python\nJava")
 
 if __name__ == "__main__":
     unittest.main()

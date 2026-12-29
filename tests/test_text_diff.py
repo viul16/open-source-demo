@@ -103,6 +103,42 @@ class TestCompareText(unittest.TestCase):
             ["Line 1"]
         )
 
+    def test_blank_lines(self):
+        result = compare_text(
+            "Line 1\n\nLine 3",
+            "Line 1\nLine 2\n\nLine 3"
+        )
+
+        self.assertEqual(result["added"], ["Line 2"])
+        self.assertEqual(result["removed"], [])
+        self.assertEqual(result["unchanged"], ["Line 1", "", "Line 3"])
+
+    def test_repeated_lines(self):
+        result = compare_text(
+            "Python\nPython\nJava",
+            "Python\nJava"
+        )
+
+        self.assertEqual(result["removed"], ["Python"])
+        self.assertEqual(result["added"], [])
+        self.assertEqual(result["unchanged"], ["Python", "Java"])
+
+    def test_different_line_endings(self):
+        result = compare_text(
+            "Python\r\nJava\r\n",
+            "Python\nJava\n"
+        )
+
+        self.assertEqual(result["added"], [])
+        self.assertEqual(result["removed"], [])
+        self.assertEqual(result["unchanged"], ["Python", "Java"])
+
+    def test_trailing_newline(self):
+        result = compare_text("Hello", "Hello\n")
+
+        self.assertEqual(result["added"], [])
+        self.assertEqual(result["removed"], [])
+        self.assertEqual(result["unchanged"], ["Hello"])
 
 if __name__ == "__main__":
     unittest.main()
