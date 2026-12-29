@@ -1,0 +1,7 @@
+{
+    "project": "PyUtility",
+    "version": "0.1.0",
+    "language": "Python",
+    "features": ["Text Analyzer", "JSON Validator"],
+    "open_source": true
+}
